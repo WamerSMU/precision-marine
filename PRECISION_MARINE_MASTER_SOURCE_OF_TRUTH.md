@@ -1675,19 +1675,29 @@ These must remain pending until supplied.
 
 ## 19. Current Next Step
 
-Phase 0, Phase 1 — Scaffolding Only, Phase 2 — Global Foundation and Asset Organization, and Phase 3 — Header and Navigation are complete and committed.
+Phases 0 through 7 are complete.
 
 Phase 1 produced a clean Next.js scaffold at `C:\Dev\precision-marine` with TypeScript, Tailwind CSS v4, ESLint, and the App Router on branch `main`. The source-of-truth file, `CLAUDE.md`, and the eight approved brand assets now live in the project root and in `public/brand/`.
 
 Phase 2 established the global foundation: brand tokens in the `@theme` block of `app/globals.css`, Lora and Source Sans 3 loaded through `next/font/google`, approved metadata, the `config/business.ts`, `config/services.ts`, and `config/navigation.ts` files, `components/ui/Container.tsx`, a placeholder page, a rewritten `README.md`, and a `.gitattributes` file enforcing LF endings. Generic starter content and unused starter assets are gone.
 
-Phase 3 built `components/layout/Header.tsx`, a single client component holding the logo, the desktop navigation sourced from `NAV_LINKS`, the approved phone action, and the mobile navigation panel. `npm run lint` and `npm run build` pass.
+Phase 3 built `components/layout/Header.tsx`, a single client component holding the logo, the navigation sourced from `NAV_LINKS`, the approved phone action, and the mobile navigation panel. The desktop navigation switches on at the `lg` breakpoint.
 
-The current next step is **Phase 4 — Hero Section**.
+Phase 4 built `components/sections/HeroSection.tsx` with the approved Chicago hero treatment: the flag band, the powerboat silhouette flying a Chicago flag, and the red primary phone call to action.
 
-Phase 4 builds `components/sections/HeroSection.tsx`, including the approved Chicago hero treatment defined in Section 9. No other section may be built in that phase.
+Phase 5 built `components/sections/ServicesSection.tsx`, seven cards mapped from `config/services.ts` with 4:3 placeholder blocks awaiting real photography.
 
-Create a separate tightly scoped Claude Code prompt for Phase 4.
+Phase 6 built `components/sections/DiagnosticsSection.tsx` as a positioning section on navy, carrying provisional copy that still requires owner verification.
+
+Phase 7 built `components/sections/AboutSection.tsx` on white, using the approved owner biography from config, with no photo slot.
+
+`npm run lint` and `npm run build` pass.
+
+The current phase is **Phase 8 — Mobile, Dockside, and Service Area**, in progress.
+
+Phase 8 builds `components/sections/ServiceAreaSection.tsx` using the approved service model, service area, and hours from `config/business.ts`. No other section may be built in that phase.
+
+After Phase 8, create a separate tightly scoped Claude Code prompt for Phase 9 — Contact Section.
 
 ---
 
@@ -1773,3 +1783,6 @@ Initial master source of truth and roadmap created with:
 - Header desktop navigation moved from the md to the lg breakpoint. The
   nav wrapped between 768px and 900px, growing the sticky header to
   121px and obscuring anchored section headings.
+- Phase 8 complete: mobile, dockside, and service area section built on
+  navy using approved business facts from config. No map or coverage
+  visual included.
