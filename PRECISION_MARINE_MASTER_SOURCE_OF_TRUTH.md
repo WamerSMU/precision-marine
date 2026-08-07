@@ -515,6 +515,46 @@ The guiding principle is:
 
 > Nautical service brand first, Chicago confidence second.
 
+### Approved Chicago hero treatment
+
+The hero section carries a Chicago flag band at its base, rendered as
+correct flag anatomy rather than as decorative reference:
+
+- A Chicago Blue horizontal stripe at the top of the band
+- A white field beneath it containing the four six-pointed Chicago flag
+  stars in Chicago Red, evenly spaced and horizontally centered
+- A Chicago Blue horizontal stripe at the bottom of the band
+
+The upper blue stripe functions as the waterline. A powerboat silhouette
+in white sits on that stripe, with the hull slightly overlapped by the
+stripe so it reads as floating rather than hovering.
+
+The boat has a slow vertical bob with a slight rotation. Amplitude is
+deliberately small — approximately 5 pixels of vertical travel over
+roughly 4 seconds. The motion must read as a boat at rest on water, not
+as an animation. This animation must be disabled under
+prefers-reduced-motion: reduce.
+
+The boat must be a powerboat or cruiser silhouette. It must not be a
+sailboat. Precision Marine services sterndrive and inboard powerboats,
+and a sailboat would misrepresent the customer base.
+
+Constraints on this treatment:
+
+- It is confined to the hero section only. No other section uses the flag
+  band, the stars, or any animated element.
+- The section immediately below the hero must be white or near-white, so
+  it does not fight the white flag band.
+- Chicago Red is reserved for the four flag stars and for the primary
+  phone call-to-action. It appears nowhere else.
+- The four stars are the six-pointed Chicago flag star, not the compass
+  rose and not a five-pointed star.
+- No city seal, no sports team marks, no team colors, and no other
+  municipal or licensed imagery. The 1917 city flag is public domain;
+  team marks are not and are prohibited.
+- All flag geometry is inline SVG. Do not add an icon or graphics
+  dependency, and do not use a remote or stock image.
+
 ### Typography
 
 Use clean, readable typography:
@@ -1034,8 +1074,9 @@ Build the responsive site header.
 
 ```text
 components/layout/Header.tsx
-components/layout/MobileNavigation.tsx
 ```
+
+The mobile navigation panel lives within `Header.tsx` rather than as a separate component. `Header.tsx` is a single client component holding the toggle state, the desktop navigation, and the mobile panel, which satisfies all Phase 3 acceptance criteria.
 
 ### Acceptance criteria
 
@@ -1648,3 +1689,10 @@ Initial master source of truth and roadmap created with:
 - Phase 3 complete: header and navigation built. Header uses the white
   PNG logo variant; the placeholder page uses the navy PNG. Stale
   intrinsic dimensions from Phase 2 corrected.
+- Chicago hero treatment approved: flag band at the hero base with the
+  upper blue stripe serving as a waterline, a white powerboat
+  silhouette with a low-amplitude bob honoring prefers-reduced-motion,
+  and Chicago Red reserved for the flag stars and the phone
+  call-to-action. Confined to the hero section.
+- Phase 3 expected-files list corrected: the mobile navigation panel is
+  implemented within Header.tsx rather than as a separate component.
