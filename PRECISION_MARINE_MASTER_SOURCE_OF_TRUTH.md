@@ -1585,19 +1585,17 @@ These must remain pending until supplied.
 
 ## 19. Current Next Step
 
-Phase 0 is complete. Phase 1 — Scaffolding Only is complete.
+Phase 0, Phase 1 — Scaffolding Only, and Phase 2 — Global Foundation and Asset Organization are complete.
 
-Phase 1 produced a clean Next.js scaffold at `C:\Dev\precision-marine` with TypeScript, Tailwind CSS v4, ESLint, and the App Router. `npm run lint` passes, `npm run dev` serves the starter page, Git is initialized, and the branch is `main`. No unnecessary dependencies were added and no nested duplicate project folder exists.
+Phase 1 produced a clean Next.js scaffold at `C:\Dev\precision-marine` with TypeScript, Tailwind CSS v4, ESLint, and the App Router on branch `main`. The source-of-truth file, `CLAUDE.md`, and the eight approved brand assets now live in the project root and in `public/brand/`.
 
-The current next step is **Phase 2 — Global Foundation and Asset Organization**.
+Phase 2 established the global foundation: brand tokens in the `@theme` block of `app/globals.css`, Lora and Source Sans 3 loaded through `next/font/google`, approved metadata, the `config/business.ts`, `config/services.ts`, and `config/navigation.ts` files, `components/ui/Container.tsx`, a placeholder page, a rewritten `README.md`, and a `.gitattributes` file enforcing LF endings. Generic starter content and unused starter assets are gone. `npm run lint` and `npm run build` pass.
 
-Before Phase 2 begins:
+The current next step is **Phase 3 — Header and Navigation**.
 
-- Move this source-of-truth file and `CLAUDE.md` from the staging folder into the project root
-- Move the approved brand assets into `public/brand/`
-- Confirm the scaffold still lints and builds
+Phase 3 builds `components/layout/Header.tsx` and `components/layout/MobileNavigation.tsx` using the logo, the `NAV_LINKS` data, and the approved phone action. No other section may be built in that phase.
 
-Create a separate tightly scoped Claude Code prompt for Phase 2.
+Create a separate tightly scoped Claude Code prompt for Phase 3.
 
 ---
 
@@ -1638,3 +1636,12 @@ Initial master source of truth and roadmap created with:
 - Local toolchain: Node v24.11.0, npm 11.6.1, Git 2.49.0.
 - Brand assets and project documents moved into the project root; the
   staging folder is retained as a frozen backup.
+- Phase 2 complete: global foundation, brand tokens, fonts, and
+  configuration files established.
+- Brand assets re-optimized: navy SVG reduced from 366 KB to approximately
+  203 KB with no visible change. Because Next.js serves local SVGs
+  unoptimized while PNGs pass through next/image, the PNG variants are the
+  preferred asset for on-page rendering at fixed sizes; SVGs are retained
+  for large-scale and print use.
+- Next.js agentRules injection disabled in next.config.ts to prevent
+  generated guidance from being appended to CLAUDE.md.
