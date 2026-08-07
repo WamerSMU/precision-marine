@@ -1371,6 +1371,16 @@ components/sections/ContactSection.tsx
 - Email link works
 - Mobile layout is clear
 
+### Recorded divergence
+
+The built contact section carries the phone action, the email action, and
+the hours, all sourced from configuration. It deliberately omits the
+service area and the mobile and dockside reminder listed under Allowed
+work, because the service-area section sits directly above it and
+repeating those facts immediately below their own section would be
+redundant. Service area and service model remain correct and present on
+the page, one section earlier.
+
 ### Stop condition
 
 Stop after contact review.
@@ -1809,3 +1819,6 @@ Initial master source of truth and roadmap created with:
   phone and email actions sourced from config. No contact form, no
   address, and no map — phone and email are the only approved contact
   methods.
+- Phase 9 refined: distinguishing aria-labels added to the four phone
+  links, small-label contrast raised above the 4.63:1 minimum, and the
+  Phase 9 service-area divergence recorded.

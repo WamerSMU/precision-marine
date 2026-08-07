@@ -19,7 +19,8 @@ export default function AboutSection() {
             About {BUSINESS.name}
           </h2>
           <p className="mt-4 font-serif text-xl text-navy">{BUSINESS.owner}</p>
-          <p className="mt-1 font-sans text-base text-steel">
+          {/* charcoal/75, not steel: steel on white measures only 4.63:1. */}
+          <p className="mt-1 font-sans text-base text-charcoal/75">
             {BUSINESS.ownerRole}
           </p>
           <p className="mt-4 font-sans text-lg leading-relaxed text-charcoal">

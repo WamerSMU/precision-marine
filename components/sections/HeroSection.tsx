@@ -83,6 +83,7 @@ export default function HeroSection() {
           </p>
           <a
             href={BUSINESS.phoneHref}
+            aria-label={`Call ${BUSINESS.phoneDisplay} — page introduction`}
             className={`mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-chicago-red px-6 font-sans text-lg font-semibold text-white transition-colors hover:bg-white hover:text-chicago-red ${FOCUS_RING}`}
           >
             Call {BUSINESS.phoneDisplay}

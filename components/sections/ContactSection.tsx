@@ -30,6 +30,7 @@ export default function ContactSection() {
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
             <a
               href={BUSINESS.phoneHref}
+              aria-label={`Call ${BUSINESS.phoneDisplay} — contact section`}
               className={`inline-flex min-h-12 items-center justify-center rounded-full bg-navy px-6 font-sans text-lg font-semibold text-white transition-colors hover:bg-navy-deep ${FOCUS_RING}`}
             >
               Call {BUSINESS.phoneDisplay}
@@ -44,7 +45,8 @@ export default function ContactSection() {
 
           {/* Labelled the same way as the service-area facts. */}
           <dl className="mt-10">
-            <dt className="font-sans text-sm font-semibold tracking-wide text-steel">
+            {/* charcoal/75, not steel: steel on white measures only 4.63:1. */}
+            <dt className="font-sans text-sm font-semibold tracking-wide text-charcoal/75">
               Hours
             </dt>
             <dd className="mt-1 font-sans text-xl leading-relaxed text-charcoal">
