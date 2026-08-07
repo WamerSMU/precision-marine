@@ -28,3 +28,38 @@ h5,
 h6 {
   font-family: var(--font-serif);
 }
+
+/*
+  Hero boat bob. Rotation carries more of the effect than the translation.
+  Amplitude is held in --boat-bob-y so it can be scaled down per breakpoint,
+  keeping the motion proportional to the rendered boat: 5px under 768px, 6px
+  from 768px, 8px from 1024px. transform-origin sits on the hull bottom
+  (y=78 of the -26..92 viewBox = 88%) so the boat pivots on the waterline
+  rather than spinning about its centre. Confined to the hero section.
+*/
+@keyframes boat-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.3deg);
+  }
+  50% {
+    transform: translateY(calc(var(--boat-bob-y, 5px) * -1)) rotate(1.3deg);
+  }
+}
+
+/*
+  --boat-bob-y is set by utilities on the element, not here. A default in
+  this rule would be unlayered CSS and would beat Tailwind's @layer
+  utilities, silently pinning every breakpoint to the same amplitude. The
+  var() fallback above covers the case where no utility applies.
+*/
+.boat-bob {
+  animation: boat-bob 4.4s ease-in-out infinite;
+  transform-origin: 50% 88%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boat-bob {
+    animation: none;
+  }
+}

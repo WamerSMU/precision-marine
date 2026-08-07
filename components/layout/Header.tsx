@@ -38,16 +38,25 @@ export default function Header() {
           <Link
             href="/#home"
             onClick={close}
-            className={`shrink-0 rounded-sm ${FOCUS_RING}`}
+            className={`flex shrink-0 items-center gap-2.5 rounded-sm ${FOCUS_RING}`}
           >
+            {/*
+              Compass-only mark plus a live text wordmark. The full lockup's
+              wordmark is unreadable at header size, so the name is set in
+              real type instead. The image is decorative here — the adjacent
+              text supplies the link's accessible name.
+            */}
             <Image
-              src="/brand/precision-marine-logo-white.png"
-              alt="Precision Marine"
-              width={1200}
-              height={1430}
+              src="/brand/precision-marine-mark-white.png"
+              alt=""
+              width={512}
+              height={516}
               priority
-              className="h-9 w-auto md:h-11"
+              className="h-[30px] w-auto md:h-9"
             />
+            <span className="font-serif text-lg font-semibold whitespace-nowrap text-white md:text-xl">
+              Precision Marine
+            </span>
           </Link>
 
           <nav

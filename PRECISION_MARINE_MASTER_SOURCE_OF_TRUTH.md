@@ -308,8 +308,7 @@ precision-marine/
 │   │   └── TalosWidget.tsx
 │   ├── layout/
 │   │   ├── Footer.tsx
-│   │   ├── Header.tsx
-│   │   └── MobileNavigation.tsx
+│   │   └── Header.tsx
 │   ├── sections/
 │   │   ├── AboutSection.tsx
 │   │   ├── ContactSection.tsx
@@ -529,15 +528,27 @@ The upper blue stripe functions as the waterline. A powerboat silhouette
 in white sits on that stripe, with the hull slightly overlapped by the
 stripe so it reads as floating rather than hovering.
 
-The boat has a slow vertical bob with a slight rotation. Amplitude is
-deliberately small — approximately 5 pixels of vertical travel over
-roughly 4 seconds. The motion must read as a boat at rest on water, not
-as an animation. This animation must be disabled under
-prefers-reduced-motion: reduce.
+The bob is a vertical translation of approximately 8 pixels combined with
+a rotation of roughly 1.3 degrees each way, over approximately 4.4 seconds,
+eased in and out. The rotation carries more of the effect than the
+translation. The hull must be overlapped by the upper blue stripe so the
+motion reads against a fixed waterline.
+
+The amplitude above is the desktop value. Scale it down proportionally at
+smaller breakpoints so the motion stays proportional to the rendered boat.
+The motion must read as a boat at rest on water, not as an animation. This
+animation must be disabled under prefers-reduced-motion: reduce.
 
 The boat must be a powerboat or cruiser silhouette. It must not be a
 sailboat. Precision Marine services sterndrive and inboard powerboats,
 and a sailboat would misrepresent the customer base.
+
+The boat carries a short mast flying a Chicago flag, streaming aft. The
+flag is rendered as correct flag anatomy in miniature: white field, two
+Chicago Blue horizontal stripes, and four six-pointed Chicago Red stars in
+the band between them. The mast flag and the flag band at the hero base
+serve different purposes — the band identifies the city at a glance, the
+mast flag is a detail rewarding closer attention.
 
 Constraints on this treatment:
 
@@ -545,8 +556,9 @@ Constraints on this treatment:
   band, the stars, or any animated element.
 - The section immediately below the hero must be white or near-white, so
   it does not fight the white flag band.
-- Chicago Red is reserved for the four flag stars and for the primary
-  phone call-to-action. It appears nowhere else.
+- Chicago Red is reserved for the four flag stars and for the hero's primary
+  phone call-to-action. The header's phone action is secondary and uses
+  Chicago Blue. Chicago Red appears nowhere else on the site.
 - The four stars are the six-pointed Chicago flag star, not the compass
   rose and not a five-pointed star.
 - No city seal, no sports team marks, no team colors, and no other
@@ -1142,6 +1154,8 @@ Stop after hero review.
 
 Present all seven approved services clearly.
 
+The services section immediately follows the hero. It must have a white or near-white background, per the Chicago hero treatment constraint in Section 9, so it does not fight the white field of the hero's flag band.
+
 ### Allowed work
 
 - Service cards
@@ -1162,7 +1176,7 @@ components/sections/ServicesSection.tsx
 
 ### Acceptance criteria
 
-All approved services appear accurately and are sourced from the shared configuration.
+All approved services appear accurately and are sourced from the shared configuration. The section background is white or near-white.
 
 ### Stop condition
 
@@ -1626,17 +1640,19 @@ These must remain pending until supplied.
 
 ## 19. Current Next Step
 
-Phase 0, Phase 1 — Scaffolding Only, and Phase 2 — Global Foundation and Asset Organization are complete.
+Phase 0, Phase 1 — Scaffolding Only, Phase 2 — Global Foundation and Asset Organization, and Phase 3 — Header and Navigation are complete and committed.
 
 Phase 1 produced a clean Next.js scaffold at `C:\Dev\precision-marine` with TypeScript, Tailwind CSS v4, ESLint, and the App Router on branch `main`. The source-of-truth file, `CLAUDE.md`, and the eight approved brand assets now live in the project root and in `public/brand/`.
 
-Phase 2 established the global foundation: brand tokens in the `@theme` block of `app/globals.css`, Lora and Source Sans 3 loaded through `next/font/google`, approved metadata, the `config/business.ts`, `config/services.ts`, and `config/navigation.ts` files, `components/ui/Container.tsx`, a placeholder page, a rewritten `README.md`, and a `.gitattributes` file enforcing LF endings. Generic starter content and unused starter assets are gone. `npm run lint` and `npm run build` pass.
+Phase 2 established the global foundation: brand tokens in the `@theme` block of `app/globals.css`, Lora and Source Sans 3 loaded through `next/font/google`, approved metadata, the `config/business.ts`, `config/services.ts`, and `config/navigation.ts` files, `components/ui/Container.tsx`, a placeholder page, a rewritten `README.md`, and a `.gitattributes` file enforcing LF endings. Generic starter content and unused starter assets are gone.
 
-The current next step is **Phase 3 — Header and Navigation**.
+Phase 3 built `components/layout/Header.tsx`, a single client component holding the logo, the desktop navigation sourced from `NAV_LINKS`, the approved phone action, and the mobile navigation panel. `npm run lint` and `npm run build` pass.
 
-Phase 3 builds `components/layout/Header.tsx` and `components/layout/MobileNavigation.tsx` using the logo, the `NAV_LINKS` data, and the approved phone action. No other section may be built in that phase.
+The current next step is **Phase 4 — Hero Section**.
 
-Create a separate tightly scoped Claude Code prompt for Phase 3.
+Phase 4 builds `components/sections/HeroSection.tsx`, including the approved Chicago hero treatment defined in Section 9. No other section may be built in that phase.
+
+Create a separate tightly scoped Claude Code prompt for Phase 4.
 
 ---
 
@@ -1696,3 +1712,14 @@ Initial master source of truth and roadmap created with:
   call-to-action. Confined to the hero section.
 - Phase 3 expected-files list corrected: the mobile navigation panel is
   implemented within Header.tsx rather than as a separate component.
+- Documentation consistency pass: removed stale MobileNavigation.tsx
+  references, updated Section 19 to Phase 4, resolved the Chicago Red
+  allocation between header and hero, and made the boat bob amplitude
+  relative rather than a fixed pixel value.
+- Phase 4 complete: hero section built with the approved Chicago flag
+  band, floating powerboat silhouette, and red primary phone CTA.
+  Anchor scroll-margin added for the sticky header.
+- Phase 4 revised: boat silhouette redrawn as a cabin cruiser flying a
+  Chicago flag from a mast, centered and overlapped by the waterline,
+  with increased bob amplitude. Header logo replaced with the compass
+  mark plus a text wordmark for legibility.
