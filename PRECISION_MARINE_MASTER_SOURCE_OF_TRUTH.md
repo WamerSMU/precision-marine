@@ -1723,3 +1723,6 @@ Initial master source of truth and roadmap created with:
   Chicago flag from a mast, centered and overlapped by the waterline,
   with increased bob amplitude. Header logo replaced with the compass
   mark plus a text wordmark for legibility.
+- Phase 5 complete: services section built with seven approved service
+  cards on a white background. Service photos rendered as styled
+  placeholder blocks at 4:3, pending real imagery.

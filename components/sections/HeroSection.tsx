@@ -74,7 +74,7 @@ export default function HeroSection() {
           Bottom padding is sized to clear the boat, which is absolutely
           positioned above the flag band and reaches up into this space.
         */}
-        <div className="pt-12 pb-16 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24">
+        <div className="pt-8 pb-14 md:pt-10 md:pb-16 lg:pt-12 lg:pb-20">
           <h1 className="max-w-3xl font-serif text-4xl leading-tight text-white md:text-5xl lg:text-6xl">
             Mobile marine service in Chicago
           </h1>
