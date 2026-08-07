@@ -1,6 +1,8 @@
 export type Business = {
   name: string;
   owner: string;
+  /** Derives from the "Owner / technician" label in the master document's business table. */
+  ownerRole: string;
   phoneDisplay: string;
   phoneHref: string;
   email: string;
@@ -13,6 +15,7 @@ export type Business = {
 export const BUSINESS: Business = {
   name: "Precision Marine",
   owner: "Erik Kozicki",
+  ownerRole: "Owner and technician",
   phoneDisplay: "(708) 691-3812",
   phoneHref: "tel:+17086913812",
   email: "service.precisionmarine@gmail.com",

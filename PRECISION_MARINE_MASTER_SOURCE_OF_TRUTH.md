@@ -472,6 +472,14 @@ precision-marine-mark-white.svg, precision-marine-mark-white.png
 The white variants are white artwork on transparency and are legible only
 on dark backgrounds. The mark variants are compass-only, with no wordmark.
 
+Note on the Erik photo: the about section built in Phase 7 deliberately
+contains no photo, image placeholder, or reserved photo slot, because a
+single empty block on a section about a person reads as broken rather than
+pending. Adding the photo will therefore require a layout change to that
+section rather than a drop-in replacement of an existing slot. This differs
+from the service photos, which do have 4:3 placeholder blocks reserved and
+can be swapped in directly.
+
 ---
 
 ## 9. Brand and Design Direction
@@ -660,8 +668,8 @@ Proposed section order:
 3. Services overview
 4. Full services
 5. Diagnostics focus
-6. Mobile and dockside service
-7. About Erik
+6. About Erik
+7. Mobile and dockside service
 8. Chicago and greater Chicagoland service area
 9. Contact
 10. Talos widget
@@ -1244,43 +1252,7 @@ Stop after diagnostics review.
 
 ---
 
-## Phase 7 — Mobile, Dockside, and Service Area
-
-### Objective
-
-Explain how and where Precision Marine works.
-
-### Allowed work
-
-- Mobile and dockside messaging
-- Chicago and greater Chicagoland coverage
-- Chicago waterfront placeholder
-- Restrained Chicago-inspired details
-
-### Out of scope
-
-- No unsupported marina list, exact service radius, emergency availability, or map integration
-
-### Expected files
-
-```text
-components/sections/ServiceAreaSection.tsx
-```
-
-### Acceptance criteria
-
-- Mobile and dockside are both clear
-- Chicago and Chicagoland are named
-- Chicago pride is visible but controlled
-- No unsupported coverage promises appear
-
-### Stop condition
-
-Stop after service-area review.
-
----
-
-## Phase 8 — About Erik
+## Phase 7 — About Erik
 
 ### Objective
 
@@ -1313,6 +1285,42 @@ components/sections/AboutSection.tsx
 ### Stop condition
 
 Stop after about-section review.
+
+---
+
+## Phase 8 — Mobile, Dockside, and Service Area
+
+### Objective
+
+Explain how and where Precision Marine works.
+
+### Allowed work
+
+- Mobile and dockside messaging
+- Chicago and greater Chicagoland coverage
+- Chicago waterfront placeholder
+- Restrained Chicago-inspired details
+
+### Out of scope
+
+- No unsupported marina list, exact service radius, emergency availability, or map integration
+
+### Expected files
+
+```text
+components/sections/ServiceAreaSection.tsx
+```
+
+### Acceptance criteria
+
+- Mobile and dockside are both clear
+- Chicago and Chicagoland are named
+- Chicago pride is visible but controlled
+- No unsupported coverage promises appear
+
+### Stop condition
+
+Stop after service-area review.
 
 ---
 
@@ -1755,3 +1763,13 @@ Initial master source of truth and roadmap created with:
   placeholder blocks at 4:3, pending real imagery.
 - Phase 6 complete: diagnostics positioning section built on navy with
   provisional copy pending owner verification.
+- Phase 7 complete: about section built on a white background using the
+  approved owner biography from config. No photo slot included; the
+  Erik photo remains outstanding and would be added as a deliberate
+  later change.
+- Section order amended: About Erik now precedes Mobile, Dockside, and
+  Service Area, matching the built implementation. Phase roadmap
+  renumbered accordingly.
+- Header desktop navigation moved from the md to the lg breakpoint. The
+  nav wrapped between 768px and 900px, growing the sticky header to
+  121px and obscuring anchored section headings.

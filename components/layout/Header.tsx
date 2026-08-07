@@ -34,7 +34,15 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-chicago-blue/40 bg-navy">
       <Container>
-        <div className="flex items-center justify-between gap-4 py-3">
+        {/*
+          min-h-17 (68px) pins the row height so the sticky header is the same
+          size at every width. Without it the row is 68px below lg (44px
+          hamburger + 24px py-3) but only 60px at lg and above (36px logo +
+          24px), so the header would jump 8px at the breakpoint and shift
+          every anchored heading. The value is a border-box height, so it must
+          cover the padding as well as the tallest child.
+        */}
+        <div className="flex min-h-17 items-center justify-between gap-4 py-3">
           <Link
             href="/#home"
             onClick={close}
@@ -59,16 +67,21 @@ export default function Header() {
             </span>
           </Link>
 
+          {/*
+            Desktop nav switches on at lg, not md. Six links plus the phone
+            CTA do not fit at 768px: they wrapped, and the sticky header grew
+            to 121px. The mobile menu now covers tablet widths.
+          */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex md:items-center md:gap-6"
+            className="hidden lg:flex lg:items-center lg:gap-6"
           >
             <ul className="flex items-center gap-6">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`rounded-sm text-sm text-white hover:text-chicago-blue ${FOCUS_RING}`}
+                    className={`rounded-sm text-sm whitespace-nowrap text-white hover:text-chicago-blue ${FOCUS_RING}`}
                   >
                     {link.label}
                   </Link>
@@ -77,7 +90,7 @@ export default function Header() {
             </ul>
             <a
               href={BUSINESS.phoneHref}
-              className={`rounded-full bg-chicago-blue px-4 py-2 text-sm font-semibold text-navy-deep transition-colors hover:bg-white ${FOCUS_RING}`}
+              className={`rounded-full bg-chicago-blue px-4 py-2 text-sm font-semibold whitespace-nowrap text-navy-deep transition-colors hover:bg-white ${FOCUS_RING}`}
             >
               Call {BUSINESS.phoneDisplay}
             </a>
@@ -89,7 +102,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls={MENU_ID}
             onClick={() => setOpen((previous) => !previous)}
-            className={`flex h-11 w-11 items-center justify-center rounded-sm text-white md:hidden ${FOCUS_RING}`}
+            className={`flex h-11 w-11 items-center justify-center rounded-sm text-white lg:hidden ${FOCUS_RING}`}
           >
             {open ? (
               <svg
@@ -122,7 +135,7 @@ export default function Header() {
         <nav
           id={MENU_ID}
           aria-label="Mobile"
-          className={`pb-4 md:hidden ${open ? "block" : "hidden"}`}
+          className={`pb-4 lg:hidden ${open ? "block" : "hidden"}`}
         >
           <ul className="flex flex-col">
             {NAV_LINKS.map((link) => (
