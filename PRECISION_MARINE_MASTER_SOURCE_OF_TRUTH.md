@@ -122,6 +122,31 @@ Volvo Penta Diagnostics — The same approach for Volvo Penta systems: work thro
 
 Marine Upholstery — Cracked, faded, or torn seating and cushions. Repair and replacement using materials built for sun, water, and regular use.
 
+### Provisional diagnostics copy — pending owner review
+
+Diagnostics
+
+Not every problem announces itself. An alarm with no obvious cause, rough
+running that comes and goes, overheating that only shows up under load —
+these take working through rather than guessing at.
+
+Precision Marine runs diagnostics on MerCruiser and Volvo Penta systems:
+work through the symptoms, test what can be tested, and narrow it down to
+an actual cause instead of a list of possibilities.
+
+Many repairs get handled directly. When a job calls for someone else,
+you'll hear that plainly rather than after the fact.
+
+NOTE — PROVISIONAL CONTENT REQUIRING OWNER VERIFICATION
+The three example symptoms above — an alarm with no obvious cause, rough
+running that comes and goes, and overheating under load — were written as
+plausible illustrations, not supplied by the owner. They must be confirmed
+or replaced with real symptoms before launch. The remaining claims derive
+from already-approved content: the two engine brands, diagnosis including
+in-scope repair, and the owner's straightforward communication. No
+diagnostic equipment, scan tool, software, credential, or turnaround time
+is claimed, and none may be added without approval.
+
 ### Approved owner positioning
 
 The website may use this restrained draft:
@@ -1625,6 +1650,8 @@ Still needed later:
 - Favicon
 - Open Graph image
 - Final approved hero copy
+- Verify or replace the three provisional diagnostic symptoms in the
+  Diagnostics section with symptoms confirmed by the owner.
 - Talos script or API instructions
 - Talos widget or agent ID
 - Talos environment-variable requirements
@@ -1726,3 +1753,5 @@ Initial master source of truth and roadmap created with:
 - Phase 5 complete: services section built with seven approved service
   cards on a white background. Service photos rendered as styled
   placeholder blocks at 4:3, pending real imagery.
+- Phase 6 complete: diagnostics positioning section built on navy with
+  provisional copy pending owner verification.
