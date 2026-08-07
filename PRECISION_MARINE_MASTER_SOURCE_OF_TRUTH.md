@@ -1716,13 +1716,19 @@ Phase 6 built `components/sections/DiagnosticsSection.tsx` as a positioning sect
 
 Phase 7 built `components/sections/AboutSection.tsx` on white, using the approved owner biography from config, with no photo slot.
 
-`npm run lint` and `npm run build` pass.
+Phase 8 built `components/sections/ServiceAreaSection.tsx` on navy, stating the approved service model, service area, and hours from `config/business.ts` with a single Chicago Blue rule as its restrained accent.
 
-The current phase is **Phase 8 — Mobile, Dockside, and Service Area**, in progress.
+Phase 9 built `components/sections/ContactSection.tsx` on white, with phone and email actions and the hours, all from config. No contact form, address, or map.
 
-Phase 8 builds `components/sections/ServiceAreaSection.tsx` using the approved service model, service area, and hours from `config/business.ts`. No other section may be built in that phase.
+Phase 10 built `components/layout/Footer.tsx`, rendered outside `<main>` as a footer landmark, carrying the compass mark, the business name, phone and email actions, service area, hours, and a computed copyright year.
 
-After Phase 8, create a separate tightly scoped Claude Code prompt for Phase 9 — Contact Section.
+The one-page structure is now complete: header, hero, services, diagnostics, about, service area, contact, and footer. `npm run lint` and `npm run build` pass.
+
+Phases 0 through 10 are complete. The current next step is **Phase 11 — Talos Integration**.
+
+Phase 11 is blocked until the Talos script or API instructions, widget or agent ID, environment-variable requirements, and desired placement and opening behaviour are supplied. Do not build a placeholder or fake integration in the meantime.
+
+Create a separate tightly scoped Claude Code prompt for Phase 11 once that documentation exists.
 
 ---
 
@@ -1822,3 +1828,7 @@ Initial master source of truth and roadmap created with:
 - Phase 9 refined: distinguishing aria-labels added to the four phone
   links, small-label contrast raised above the 4.63:1 minimum, and the
   Phase 9 service-area divergence recorded.
+- Phase 10 complete: site footer built with the compass mark, business
+  name, phone and email actions, service area, hours, and a dynamic
+  copyright year. Phone aria-labels changed from em dash to comma for
+  screen-reader consistency.

@@ -90,7 +90,7 @@ export default function Header() {
             </ul>
             <a
               href={BUSINESS.phoneHref}
-              aria-label={`Call ${BUSINESS.phoneDisplay} — page header`}
+              aria-label={`Call ${BUSINESS.phoneDisplay}, page header`}
               className={`rounded-full bg-chicago-blue px-4 py-2 text-sm font-semibold whitespace-nowrap text-navy-deep transition-colors hover:bg-white ${FOCUS_RING}`}
             >
               Call {BUSINESS.phoneDisplay}
@@ -154,7 +154,7 @@ export default function Header() {
           <a
             href={BUSINESS.phoneHref}
             onClick={close}
-            aria-label={`Call ${BUSINESS.phoneDisplay} — page header`}
+            aria-label={`Call ${BUSINESS.phoneDisplay}, navigation menu`}
             className={`mt-3 flex min-h-11 items-center justify-center rounded-full bg-chicago-blue px-4 font-semibold text-navy-deep ${FOCUS_RING}`}
           >
             Call {BUSINESS.phoneDisplay}

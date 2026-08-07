@@ -51,7 +51,7 @@ export default function DiagnosticsSection() {
           */}
           <a
             href={BUSINESS.phoneHref}
-            aria-label={`Call ${BUSINESS.phoneDisplay} — diagnostics section`}
+            aria-label={`Call ${BUSINESS.phoneDisplay}, diagnostics section`}
             className={`mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-chicago-blue px-6 font-sans text-lg font-semibold text-navy-deep transition-colors hover:bg-white ${FOCUS_RING}`}
           >
             Call {BUSINESS.phoneDisplay}

@@ -30,7 +30,7 @@ export default function ContactSection() {
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
             <a
               href={BUSINESS.phoneHref}
-              aria-label={`Call ${BUSINESS.phoneDisplay} — contact section`}
+              aria-label={`Call ${BUSINESS.phoneDisplay}, contact section`}
               className={`inline-flex min-h-12 items-center justify-center rounded-full bg-navy px-6 font-sans text-lg font-semibold text-white transition-colors hover:bg-navy-deep ${FOCUS_RING}`}
             >
               Call {BUSINESS.phoneDisplay}
