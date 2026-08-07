@@ -1645,3 +1645,6 @@ Initial master source of truth and roadmap created with:
   for large-scale and print use.
 - Next.js agentRules injection disabled in next.config.ts to prevent
   generated guidance from being appended to CLAUDE.md.
+- Phase 3 complete: header and navigation built. Header uses the white
+  PNG logo variant; the placeholder page uses the navy PNG. Stale
+  intrinsic dimensions from Phase 2 corrected.
