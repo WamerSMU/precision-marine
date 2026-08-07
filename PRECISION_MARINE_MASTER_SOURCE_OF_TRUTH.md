@@ -1805,3 +1805,7 @@ Initial master source of truth and roadmap created with:
   Chicago Blue rule added as a restrained accent, and the asset manifest
   updated to record that the Chicago waterfront photo has no slot in the
   built section.
+- Phase 9 complete: contact section built on a white background with
+  phone and email actions sourced from config. No contact form, no
+  address, and no map — phone and email are the only approved contact
+  methods.
