@@ -480,6 +480,12 @@ section rather than a drop-in replacement of an existing slot. This differs
 from the service photos, which do have 4:3 placeholder blocks reserved and
 can be swapped in directly.
 
+Note on the Chicago waterfront photo: the same applies. The service-area
+section built in Phase 8 contains no photo, map, coverage illustration, or
+reserved visual slot, so adding the waterfront photo will require a layout
+change to that section rather than a drop-in replacement. Only the seven
+service photos have slots reserved for them.
+
 ---
 
 ## 9. Brand and Design Direction
@@ -1318,6 +1324,15 @@ components/sections/ServiceAreaSection.tsx
 - Chicago pride is visible but controlled
 - No unsupported coverage promises appear
 
+### Recorded divergence
+
+The built section satisfies the mobile, dockside, and service-area content
+criteria, and carries a single thin Chicago Blue rule as its restrained
+Chicago accent. It deliberately omits the waterfront placeholder visual
+listed under Allowed work, because no real imagery exists and an empty
+block would read as broken rather than pending. A photo or other visual may
+be added later as a scoped change once real imagery is available.
+
 ### Stop condition
 
 Stop after service-area review.
@@ -1786,3 +1801,7 @@ Initial master source of truth and roadmap created with:
 - Phase 8 complete: mobile, dockside, and service area section built on
   navy using approved business facts from config. No map or coverage
   visual included.
+- Phase 8 refined: labels added to the service-area facts, a single
+  Chicago Blue rule added as a restrained accent, and the asset manifest
+  updated to record that the Chicago waterfront photo has no slot in the
+  built section.
