@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Internal planning document - not for public repo
+PRECISION_MARINE_MASTER_SOURCE_OF_TRUTH.md
