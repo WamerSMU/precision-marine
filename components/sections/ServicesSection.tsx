@@ -1,6 +1,7 @@
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
+import Link from "next/link";
 import Container from "@/components/ui/Container";
-import { SERVICES } from "@/config/services";
+import { SERVICES, isPublished } from "@/config/services";
 
 /**
  * Icon geometry, keyed by service slug. Paths only — every icon is rendered
@@ -9,16 +10,21 @@ import { SERVICES } from "@/config/services";
  * construction rather than by convention.
  *
  * Subjects are deliberately generic. An icon must not imply a scope claim,
- * so electrical is an abstract circuit rather than a battery or a pump
- * (its scope is unconfirmed), and sailboat is a winch drum rather than a
- * boat. None of these resemble a manufacturer's logo or wordmark.
+ * so electrical is an abstract lightning mark rather than a battery or a
+ * pump, its scope being unconfirmed. None of these resemble a manufacturer's
+ * logo or wordmark.
+ *
+ * A card now carries an icon and a title and nothing else, so the icon is
+ * half of what the card shows. Section 9 requires every icon to be legible
+ * and unambiguous at its rendered size, judged at that size rather than
+ * enlarged — an icon that reads as a different object is worse than no icon.
  *
  * Hand-authored. Do not swap in an icon library — none is approved, and
  * Section 9 forbids adding a graphics dependency.
  */
 const ICON_PATHS: Record<string, ReactElement> = {
   // Marine head: cistern, rim, bowl, pedestal.
-  vacuflush: (
+  "vacuflush-toilet-service": (
     <>
       <rect x="4.5" y="3" width="6" height="6.5" rx="1" />
       <path d="M3.5 11.5h15" />
@@ -28,7 +34,7 @@ const ICON_PATHS: Record<string, ReactElement> = {
     </>
   ),
   // Pump housing, hub, three impeller blades, discharge stub.
-  macerator: (
+  "macerator-toilet-service": (
     <>
       <circle cx="10.5" cy="12" r="6.5" />
       <circle cx="10.5" cy="12" r="1.75" />
@@ -40,7 +46,7 @@ const ICON_PATHS: Record<string, ReactElement> = {
   ),
   // Lightning mark. Deliberately not a battery and not a pump: the scope of
   // Marine Electrical is unconfirmed, so the icon stays abstract.
-  electrical: (
+  "marine-electrical": (
     <>
       <path d="M13.5 3 5.5 13.5h5.5l-1 7.5 8-11h-5.5z" />
     </>
@@ -66,7 +72,7 @@ const ICON_PATHS: Record<string, ReactElement> = {
     </>
   ),
   // Anchor: ring, shank, stock, arms.
-  windlass: (
+  "anchor-windlass": (
     <>
       <circle cx="12" cy="4.5" r="2" />
       <path d="M12 6.5v14.5" />
@@ -74,18 +80,28 @@ const ICON_PATHS: Record<string, ReactElement> = {
       <path d="M4.5 13.5v1.5c0 3.6 3.4 6 7.5 6s7.5-2.4 7.5-6v-1.5" />
     </>
   ),
-  // Horn cleat: deck hardware. Deliberately not a sailboat, and not the
-  // winch drum first drafted here, which read as a stacked-disc icon.
-  sailboat: (
+  /*
+    Sail rig: mast, mainsail aft, jib forward, deck line. Third attempt.
+    A winch drum read as a stacked-disc icon and a horn cleat read as an
+    unfamiliar shape; a sail is the one marine mark a general audience
+    recognises instantly.
+
+    This does not conflict with the hero rule forbidding a sailboat
+    silhouette. That rule governs the hero artwork, where a sailboat would
+    misrepresent the typical customer. Here the subject is the service
+    itself, and Sailboat Maintenance is an approved service.
+  */
+  "sailboat-maintenance": (
     <>
-      <path d="M3 7.5c1.6.4 2.6 1.4 3 3h12c.4-1.6 1.4-2.6 3-3" />
-      <rect x="9.5" y="10.5" width="5" height="4" rx="1" />
-      <path d="M5.5 16.5h13" />
+      <path d="M12 2.5v16" />
+      <path d="M12 5.5c3.2 3.2 5 7.7 5.3 13H12z" />
+      <path d="M12 8c-2.1 2.9-3.4 6.6-3.7 10.5H12z" />
+      <path d="M4.5 18.5h15" />
     </>
   ),
   // Padded seat back over a seat cushion, with a tufting seam. The single
   // rounded box first drafted here read as a cassette rather than seating.
-  upholstery: (
+  "marine-upholstery": (
     <>
       <rect x="5.5" y="3" width="13" height="7" rx="2" />
       <path d="M12 3v7" />
@@ -122,20 +138,37 @@ function ServiceIcon({ slug }: { slug: string }) {
   );
 }
 
+/*
+  One card appearance, shared by the link and the non-link. h-full makes each
+  card fill its grid row, so every card is the same height — which costs
+  nothing now that no card carries variable-length copy.
+*/
+const CARD =
+  "flex h-full flex-col rounded-lg border border-light-gray bg-white p-5";
+
+function CardBody({ slug, title }: { slug: string; title: string }) {
+  return (
+    <>
+      <ServiceIcon slug={slug} />
+      <h3 className="mt-4 font-serif text-xl text-navy">{title}</h3>
+    </>
+  );
+}
+
 /**
- * Eight cards mapped from SERVICES — nothing about a service is hardcoded
- * here beyond its icon geometry.
+ * Eight uniform cards mapped from SERVICES — icon and title only. Brand names
+ * and descriptions have moved to the service pages, where the search value
+ * of that copy actually accrues.
  *
- * Only three services carry an owner-approved description; the other five
- * render no description element at all. That is deliberate. Those cards are
- * shorter than their neighbours and the grid rows are uneven as a result.
- * Do not pad them, reserve space for them, or write placeholder copy —
- * Section 3 forbids inventing descriptions, and an empty paragraph reads as
- * broken rather than pending.
+ * A card links to its detail page only when that service has an approved
+ * description. The other five render as non-link cards: same size, same icon,
+ * same title, but no href, no tab stop, and no hover or focus affordance.
  *
- * Brand names are plain comma-separated text. They must never be styled as
- * badges, pills, or chips, and no word implying authorisation, certification,
- * or dealer status may appear beside them.
+ * They must not advertise their own absence. No "coming soon", no disabled
+ * styling, no tooltip explaining why nothing happens. A visitor sees eight
+ * equivalent services; three of them currently offer somewhere further to go.
+ * As each description is approved, that card becomes a link and its page is
+ * published, with no other change to the card.
  */
 export default function ServicesSection() {
   return (
@@ -146,36 +179,27 @@ export default function ServicesSection() {
       <Container>
         <h2 className="font-serif text-3xl text-navy md:text-4xl">Services</h2>
 
-        {/*
-          items-start, not the grid default of stretch. Without it a short
-          card is pulled to the height of the tallest card in its row, and
-          the five cards without descriptions render as tall empty boxes —
-          which reads as broken content rather than as a card that is simply
-          shorter. Uneven row heights are the intended outcome here.
-        */}
-        <ul className="mt-6 grid grid-cols-1 items-start gap-6 md:mt-8 md:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((service) => (
-            <li
-              key={service.slug}
-              className="flex flex-col rounded-lg border border-light-gray bg-white p-5"
-            >
-              <ServiceIcon slug={service.slug} />
-              <h3 className="mt-4 font-serif text-xl text-navy">
-                {service.title}
-              </h3>
-              {service.brands.length > 0 && (
-                /* charcoal/75, not steel: steel on white measures only 4.63:1. */
-                <p className="mt-1 font-sans text-sm text-charcoal/75">
-                  {service.brands.join(", ")}
-                </p>
-              )}
-              {service.description && (
-                <p className="mt-3 font-sans text-base leading-relaxed text-charcoal">
-                  {service.description}
-                </p>
-              )}
-            </li>
-          ))}
+        <ul className="mt-6 grid grid-cols-1 gap-6 md:mt-8 md:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((service) => {
+            const body = (
+              <CardBody slug={service.slug} title={service.title} />
+            ) as ReactNode;
+
+            return (
+              <li key={service.slug}>
+                {isPublished(service) ? (
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className={`${CARD} transition-colors hover:border-navy hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago-blue`}
+                  >
+                    {body}
+                  </Link>
+                ) : (
+                  <div className={CARD}>{body}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </Container>
     </section>

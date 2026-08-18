@@ -9,6 +9,8 @@ export type Business = {
   emailHref: string;
   serviceArea: string;
   serviceModel: string;
+  /** Canonical site origin. Single source for metadataBase, the sitemap, robots, and JSON-LD. No trailing slash. */
+  url: string;
 };
 
 export const BUSINESS: Business = {
@@ -21,6 +23,7 @@ export const BUSINESS: Business = {
   emailHref: "mailto:service.precisionmarine@gmail.com",
   serviceArea: "Chicago and the greater Chicagoland area",
   serviceModel: "Mobile and dockside service",
+  url: "https://chicagoprecisionmarine.com",
 };
 
 export const OWNER_BIO =
