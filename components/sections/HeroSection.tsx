@@ -23,8 +23,9 @@ function ChicagoStar({ className }: { className?: string }) {
 
 /**
  * Cabin cruiser flying a Chicago flag from a short mast. Deliberately not a
- * sailboat — the mast carries a flag, not a sail — because Precision Marine
- * services sterndrive and inboard powerboats.
+ * sailboat — the mast carries a flag, not a sail — because powerboat systems
+ * are the majority of Precision Marine's work. Sailboat maintenance is an
+ * approved service, so this is an art-direction choice, not a scope claim.
  *
  * Path order is significant: the mast and its flag are drawn first so the
  * hull and cabin paint over them. Fills are literal values because this is

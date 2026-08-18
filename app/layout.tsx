@@ -17,7 +17,7 @@ const sourceSans = Source_Sans_3({
 export const metadata: Metadata = {
   title: "Precision Marine | Mobile Marine Service in Chicago",
   description:
-    "Precision Marine provides mobile and dockside service across Chicago and greater Chicagoland, including marine toilet service, bilge pumps, minor electrical work, diagnostics, and upholstery.",
+    "Precision Marine — mobile and dockside service across Chicago and Chicagoland. Toilet systems, electrical, engine diagnostics, generators, and upholstery.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

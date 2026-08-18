@@ -5,8 +5,13 @@ const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago-blue";
 
 /**
- * Phone and email are the only approved contact methods. Every value comes
- * from config/business.ts — nothing is hardcoded.
+ * The consolidated contact section. Per Section 11 as amended, this is the
+ * single place carrying phone, email, service area, and the mobile and
+ * dockside service model — the standalone service-area section it absorbed
+ * no longer exists. Every value comes from config/business.ts.
+ *
+ * No hours. Hours are withdrawn from approved content and must not be
+ * reintroduced here or anywhere else without owner approval.
  *
  * Deliberately no contact form, input, or newsletter signup: a form would
  * need a backend, validation, spam handling, and a submission destination,
@@ -17,8 +22,10 @@ const FOCUS_RING =
  * The phone action is prominent but navy, not Chicago Red. Red is reserved
  * for the hero's primary call to action and the flag stars.
  *
- * Do not add a response time, availability promise, callback guarantee, or
- * after-hours note. Nothing here may imply when a message will be answered.
+ * Do not add a response time, availability promise, callback guarantee, an
+ * after-hours note, a travel radius, a mileage figure, a marina name, or a
+ * seasonal note. Nothing here may imply when a message will be answered or
+ * extend coverage beyond the approved service area.
  */
 export default function ContactSection() {
   return (
@@ -43,15 +50,25 @@ export default function ContactSection() {
             </a>
           </div>
 
-          {/* Labelled the same way as the service-area facts. */}
-          <dl className="mt-10">
-            {/* charcoal/75, not steel: steel on white measures only 4.63:1. */}
-            <dt className="font-sans text-sm font-semibold tracking-wide text-charcoal/75">
-              Hours
-            </dt>
-            <dd className="mt-1 font-sans text-xl leading-relaxed text-charcoal">
-              {BUSINESS.hours}
-            </dd>
+          {/* Labels carried over from the absorbed service-area section. */}
+          <dl className="mt-10 grid gap-6 sm:grid-cols-2">
+            <div>
+              {/* charcoal/75, not steel: steel on white measures only 4.63:1. */}
+              <dt className="font-sans text-sm font-semibold tracking-wide text-charcoal/75">
+                Service
+              </dt>
+              <dd className="mt-1 font-sans text-xl leading-relaxed text-charcoal">
+                {BUSINESS.serviceModel}
+              </dd>
+            </div>
+            <div>
+              <dt className="font-sans text-sm font-semibold tracking-wide text-charcoal/75">
+                Area covered
+              </dt>
+              <dd className="mt-1 font-sans text-xl leading-relaxed text-charcoal">
+                {BUSINESS.serviceArea}
+              </dd>
+            </div>
           </dl>
         </div>
       </Container>

@@ -8,7 +8,6 @@ export type Business = {
   email: string;
   emailHref: string;
   serviceArea: string;
-  hours: string;
   serviceModel: string;
 };
 
@@ -21,7 +20,6 @@ export const BUSINESS: Business = {
   email: "service.precisionmarine@gmail.com",
   emailHref: "mailto:service.precisionmarine@gmail.com",
   serviceArea: "Chicago and the greater Chicagoland area",
-  hours: "Monday–Friday, 8:00 AM–6:00 PM",
   serviceModel: "Mobile and dockside service",
 };
 
