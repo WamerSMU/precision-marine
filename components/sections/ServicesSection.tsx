@@ -1,7 +1,7 @@
-import type { ReactElement, ReactNode } from "react";
+import type { ReactElement } from "react";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
-import { SERVICES, isPublished } from "@/config/services";
+import { SERVICES } from "@/config/services";
 
 /**
  * Icon geometry, keyed by service slug. Paths only — every icon is rendered
@@ -138,38 +138,20 @@ function ServiceIcon({ slug }: { slug: string }) {
   );
 }
 
-/*
-  One card appearance, shared by the link and the non-link. h-full makes each
-  card fill its grid row, so every card is the same height — which costs
-  nothing now that no card carries variable-length copy.
-*/
-const CARD =
-  "flex h-full flex-col rounded-lg border border-light-gray bg-white p-5";
-
-function CardBody({ slug, title }: { slug: string; title: string }) {
-  return (
-    <>
-      <ServiceIcon slug={slug} />
-      <h3 className="mt-4 font-serif text-xl text-navy">{title}</h3>
-    </>
-  );
-}
-
 /**
- * Eight uniform cards mapped from SERVICES — icon and title only. Brand names
- * and descriptions have moved to the service pages, where the search value
- * of that copy actually accrues.
+ * Eight cards mapped from SERVICES — icon, title, and a one-line summary,
+ * each linking to its service page. The full copy lives on those pages,
+ * where its search value actually accrues.
  *
- * A card links to its detail page only when that service has an approved
- * description. The other five render as non-link cards: same size, same icon,
- * same title, but no href, no tab stop, and no hover or focus affordance.
- *
- * They must not advertise their own absence. No "coming soon", no disabled
- * styling, no tooltip explaining why nothing happens. A visitor sees eight
- * equivalent services; three of them currently offer somewhere further to go.
- * As each description is approved, that card becomes a link and its page is
- * published, with no other change to the card.
+ * h-full makes each card fill its grid row, so cards in a row are the same
+ * height. min-h-44 sets a floor across rows as well, so the shortest
+ * cardSummary cannot leave one row visibly shorter than the next — the
+ * summaries are written to similar length, but the floor means any variation
+ * does not produce a ragged grid.
  */
+const CARD =
+  "flex h-full min-h-44 flex-col rounded-lg border border-light-gray bg-white p-5 transition-colors hover:border-navy hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago-blue";
+
 export default function ServicesSection() {
   return (
     <section
@@ -180,26 +162,20 @@ export default function ServicesSection() {
         <h2 className="font-serif text-3xl text-navy md:text-4xl">Services</h2>
 
         <ul className="mt-6 grid grid-cols-1 gap-6 md:mt-8 md:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((service) => {
-            const body = (
-              <CardBody slug={service.slug} title={service.title} />
-            ) as ReactNode;
-
-            return (
-              <li key={service.slug}>
-                {isPublished(service) ? (
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className={`${CARD} transition-colors hover:border-navy hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chicago-blue`}
-                  >
-                    {body}
-                  </Link>
-                ) : (
-                  <div className={CARD}>{body}</div>
-                )}
-              </li>
-            );
-          })}
+          {SERVICES.map((service) => (
+            <li key={service.slug}>
+              <Link href={`/services/${service.slug}`} className={CARD}>
+                <ServiceIcon slug={service.slug} />
+                <h3 className="mt-4 font-serif text-xl text-navy">
+                  {service.title}
+                </h3>
+                {/* charcoal/75, not steel: steel on white measures only 4.63:1. */}
+                <p className="mt-2 font-sans text-sm leading-relaxed text-charcoal/75">
+                  {service.cardSummary}
+                </p>
+              </Link>
+            </li>
+          ))}
         </ul>
       </Container>
     </section>
